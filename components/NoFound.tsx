@@ -5,7 +5,7 @@ interface Props {
 function NoFound({ type }: Props) {
   return (
     <tr>
-      <td colSpan={3} className="h-48">
+      <td colSpan={type == "Autor" ? 3 : 5} className="h-48">
         <div className="flex flex-col items-center justify-center text-center gap-2 h-full">
           <h4 className="font-semibold text-xl text-gray-700">
             Nenhum {type} cadastrado.

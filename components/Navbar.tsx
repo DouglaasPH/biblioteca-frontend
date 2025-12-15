@@ -1,27 +1,38 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 function Navbar() {
+  const pathname = usePathname();
+
   return (
-    <header className="sticky top-0 z-50 border-b border-gray-200 bg-background-light/95 dark:bg-background-dark/95 backdrop-blur-md px-4 lg:px-10 py-3">
-      <div className="flex items-center justify-between whitespace-nowrap max-w-[1440px] mx-auto w-full">
-        <div className="flex items-center gap-8">
-          <div className="flex items-center gap-4 text-white">
-            <h2 className="text-gray-500 text-lg font-bold leading-tight tracking-[-0.015em]">
-              Biblioteca
-            </h2>
-          </div>
-        </div>
+    <header className="sticky top-0 z-50 border-b border-gray-200 bg-background-light/95 backdrop-blur-md px-4 lg:px-10 py-3">
+      <div className="flex items-center justify-between max-w-[1440px] mx-auto w-full">
+        <h2 className="text-gray-500 text-lg font-bold">Biblioteca</h2>
+
         <nav className="flex items-center gap-9">
-          <a
-            className="text-black text-sm font-bold leading-normal border-b-2 border-primary pb-0.5"
-            href="autores"
+          <Link
+            href="/authors"
+            className={`text-sm font-bold leading-normal pb-0.5 ${
+              pathname.startsWith("/authors")
+                ? "text-black border-b-2 border-primary"
+                : "text-black hover:text-primary"
+            }`}
           >
             Autores
-          </a>
-          <a
-            className="text-black hover:text-primary transition-colors text-sm font-medium leading-normal"
-            href="livros"
+          </Link>
+
+          <Link
+            href="/books"
+            className={`text-sm font-bold leading-normal pb-0.5 ${
+              pathname.startsWith("/books")
+                ? "text-black border-b-2 border-primary"
+                : "text-black hover:text-primary"
+            }`}
           >
             Livros
-          </a>
+          </Link>
         </nav>
       </div>
     </header>
