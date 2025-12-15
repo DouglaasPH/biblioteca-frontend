@@ -9,7 +9,7 @@ function Navbar() {
             </h2>
           </div>
         </div>
-        <nav className="hidden md:flex items-center gap-9">
+        <nav className="flex items-center gap-9">
           <a
             className="text-black text-sm font-bold leading-normal border-b-2 border-primary pb-0.5"
             href="autores"
