@@ -8,8 +8,11 @@ import { useRouter } from "next/navigation";
 // components
 import Navbar from "@/components/Navbar";
 import Author from "@/components/Author";
-import { deleteAuthor, getAuthors } from "@/lib/authors_api";
 import NoFound from "@/components/NoFound";
+import Loading from "@/components/Loading";
+
+// request
+import { deleteAuthor, getAuthors } from "@/lib/authors_api";
 
 // Error http
 import { handleError } from "@/utils/utils";
@@ -26,8 +29,10 @@ function Authors() {
   const router = useRouter();
 
   const [authors, setAuthors] = useState<Autor[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleDeleteAuthor = async (author_id: number) => {
+    setIsLoading(true);
     try {
       await deleteAuthor(author_id);
 
@@ -35,17 +40,22 @@ function Authors() {
     } catch (error: any) {
       const path = handleError(error);
       router.push(path);
+    } finally {
+      setIsLoading(false);
     }
   };
 
   useEffect(() => {
     const loadAuthors = async () => {
+      setIsLoading(true);
       try {
         const data = await getAuthors();
         setAuthors(data);
       } catch (error: any) {
         const path = handleError(error);
         router.push(path);
+      } finally {
+        setIsLoading(false);
       }
     };
     loadAuthors();
@@ -53,10 +63,11 @@ function Authors() {
 
   return (
     <>
+      {isLoading ? <Loading /> : null}
       <Navbar />
       <main className="layout-container flex h-full grow flex-col py-8 px-4 md:px-10 lg:px-40">
         <div className="flex flex-1 justify-center">
-          <div className="layout-content-container flex flex-col max-w-[1200px] flex-1 w-full gap-8">
+          <div className="layout-content-container flex flex-col max-w-300 flex-1 w-full gap-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2">
               <div className="flex flex-col gap-2">
                 <h1 className="text-gray-800 text-4xl font-black leading-tight tracking-[-0.033em]">

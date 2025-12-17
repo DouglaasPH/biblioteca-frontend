@@ -9,6 +9,7 @@ import { useParams, useSearchParams } from "next/navigation";
 
 // Components
 import Navbar from "@/components/Navbar";
+import Loading from "@/components/Loading";
 
 // Request
 import { updateAuthor } from "@/lib/authors_api";
@@ -25,12 +26,15 @@ function UpdateAuthor() {
     name: searchParams.get("name") ?? "",
     nationality: searchParams.get("nationality") ?? "",
   });
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleUpdateAuthor = async () => {
-    if (author.name.length == 0 && author.nationality.length == 0) {
+    if (author.name.length == 0 || author.nationality.length == 0) {
       alert("Favor, preencher todos os campos corretamente.");
       return;
     }
+
+    setIsLoading(true);
 
     try {
       await updateAuthor(Number(id), author);
@@ -38,11 +42,14 @@ function UpdateAuthor() {
     } catch (error: any) {
       const path = handleError(error);
       router.push(path);
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
     <>
+      {isLoading ? <Loading /> : null}
       <Navbar />
       <main className="layout-container flex h-full grow flex-col py-8 px-4 md:px-10 lg:px-40">
         <div className="flex flex-1 justify-center">

@@ -8,6 +8,9 @@ import { useRouter } from "next/navigation";
 
 // Components
 import Navbar from "@/components/Navbar";
+import Loading from "@/components/Loading";
+
+// request
 import { createAuthor } from "@/lib/authors_api";
 
 // Error http
@@ -20,6 +23,7 @@ function NewAuthor() {
     name: "",
     nationality: "",
   });
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleCreateAuthor = async () => {
     if (newAuthor.name.length == 0 || newAuthor.nationality.length == 0) {
@@ -27,17 +31,22 @@ function NewAuthor() {
       return;
     }
 
+    setIsLoading(true);
+
     try {
       await createAuthor(newAuthor);
       router.push("/authors");
     } catch (error: any) {
       const path = handleError(error);
       router.push(path);
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
     <>
+      {isLoading ? <Loading /> : null}
       <Navbar />
       <main className="layout-container flex h-full grow flex-col py-8 px-4 md:px-10 lg:px-40">
         <div className="flex flex-1 justify-center">
