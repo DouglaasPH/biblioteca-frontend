@@ -1,36 +1,171 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📚 Frontend – Biblioteca Acadêmica
 
-## Getting Started
+Este repositório contém o **frontend** do projeto **Biblioteca Acadêmica**, desenvolvido em **Next.js** com **Tailwind CSS**, responsável por consumir a API backend e permitir o gerenciamento de **Autores** e **Livros**.
 
-First, run the development server:
+---
+
+## 🎯 Objetivo do Frontend
+
+Fornecer uma interface web simples e funcional que permita:
+
+- Listar, criar, editar e excluir **Autores**
+- Listar, criar, editar e excluir **Livros**
+- Relacionar livros a autores
+- Consumir dados reais da API via HTTP
+
+O foco do projeto é praticar **CRUD**, **integração com API REST** e **organização básica de um projeto Next.js**.
+
+---
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Next.js**
+- **React.js**
+- **Tailwind CSS**
+- **Fetch API** (requisições HTTP)
+- **TypeScript**
+
+---
+
+## 📁 Estrutura de Pastas
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+biblioteca-frontend/
+ ├─ app/
+ │   ├─ authors/
+ │   │   ├─ page.tsx
+ │   │   ├─ new/page.tsx
+ │   │   └─ [id]/page.tsx
+ │   ├─ books/
+ │   │   ├─ page.tsx
+ │   │   ├─ new/page.tsx
+ │   │   └─ [id]/page.tsx
+ │   ├─ layout.tsx
+ │   └─ page.tsx
+ ├─ lib/
+ │   └─ authors_api.ts
+ │   └─ books_api.ts
+ ├─ public/
+ │   └─ pencil.svg
+ │   └─ trash-2.svg
+ ├─ utils/
+ │   └─ utils.ts
+ ├─ .gitignore
+ ├─ eslint.config.mjs
+ ├─ next-env.d.ts
+ ├─ next.config.ts
+ ├─ package.json
+ ├─ package-lock.json
+ ├─ postcss.config.mjs
+ ├─ README.md
+ ├─ tsconfig.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> A estrutura pode variar, desde que o projeto esteja organizado e funcional.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🧭 Rotas da Aplicação
 
-## Learn More
+| Rota            | Descrição           |
+| --------------- | ------------------- |
+| `/authors`      | Listagem de autores |
+| `/authors/new`  | Cadastro de autor   |
+| `/authors/[id]` | Edição de autor     |
+| `/books`        | Listagem de livros  |
+| `/books/new`    | Cadastro de livro   |
+| `/books/[id]`   | Edição de livro     |
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🧩 Funcionalidades Implementadas
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 👤 Autores
 
-## Deploy on Vercel
+- Listar autores
+- Cadastrar novo autor
+- Editar autor existente
+- Excluir autor
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Campos:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Nome** (obrigatório)
+- Nacionalidade (obrigatório)
+
+---
+
+### 📘 Livros
+
+- Listar livros
+- Cadastrar novo livro
+- Editar livro existente
+- Excluir livro
+
+Campos:
+
+- **Título** (obrigatório)
+- Autor (obrigatório)
+- Ano (obrigatório)
+- Categoria (obrigatório)
+
+---
+
+## 🔗 Integração com o Backend
+
+O frontend consome a API desenvolvida em **Express.js**.
+
+> Certifique-se de que o backend esteja rodando antes de iniciar o frontend.
+
+---
+
+## ▶️ Como Rodar o Projeto
+
+### Pré-requisitos
+
+- Node.js (versão 18 ou superior recomendada)
+- Backend da Biblioteca rodando localmente
+
+### Passos
+
+```bash
+# instalar dependências
+npm install
+
+# iniciar o servidor de desenvolvimento
+npm run dev
+```
+
+A aplicação estará disponível em: **http://localhost:3000**
+
+```
+
+```
+
+---
+
+## ✅ Requisitos Atendidos
+
+- [x] CRUD de Autores
+- [x] CRUD de Livros
+- [x] Integração real com API REST
+- [x] Uso de rotas com App Router do Next.js
+
+---
+
+## ⭐ Funcionalidades Bônus
+
+- Exibição do nome do autor junto ao livro
+
+---
+
+## 📌 Observações
+
+Este frontend tem foco **educacional**, priorizando funcionamento e integração com a API, não design avançado.
+
+---
+
+👨‍💻 Projeto desenvolvido para fins acadêmicos – CRUD Biblioteca
+
+```
+
+```
