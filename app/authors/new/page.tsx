@@ -10,6 +10,9 @@ import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import { createAuthor } from "@/lib/authors_api";
 
+// Error http
+import { handleError } from "@/utils/utils";
+
 function NewAuthor() {
   const router = useRouter();
 
@@ -19,11 +22,17 @@ function NewAuthor() {
   });
 
   const handleCreateAuthor = async () => {
+    if (newAuthor.name.length == 0 || newAuthor.nationality.length == 0) {
+      alert("Favor, preencher todos os campos corretamente.");
+      return;
+    }
+
     try {
       await createAuthor(newAuthor);
       router.push("/authors");
-    } catch (error) {
-      console.error(error);
+    } catch (error: any) {
+      const path = handleError(error);
+      router.push(path);
     }
   };
 

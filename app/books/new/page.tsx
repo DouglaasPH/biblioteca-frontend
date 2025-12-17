@@ -8,10 +8,14 @@ import { useRouter } from "next/navigation";
 
 // Components
 import Navbar from "@/components/Navbar";
+import Loading from "@/components/Loading";
 
 //request
 import { createBook } from "@/lib/books_api";
 import { getAuthors } from "@/lib/authors_api";
+
+// Error http
+import { handleError } from "@/utils/utils";
 
 interface Autor {
   id: number;
@@ -25,30 +29,51 @@ function NewBook() {
   const router = useRouter();
 
   const [authors, setAuthors] = useState<Autor[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   const [newBook, setNewBook] = useState({
     title: "",
-    author_id: 0,
+    author_id: -1,
     year: "",
     category: "",
   });
 
   const handleCreateBook = async () => {
+    setIsLoading(true);
+    if (
+      newBook.title.length == 0 ||
+      newBook.author_id !== -1 ||
+      newBook.year.length > 0 ||
+      newBook.category.length > 0
+    ) {
+      setIsLoading(false);
+      alert("Favor, preencher todos os campos corretamente.");
+      return;
+    }
+
     try {
       await createBook(newBook);
       router.push("/books");
-    } catch (error) {
-      console.error(error);
+    } catch (error: any) {
+      const path = handleError(error);
+      router.push(path);
+    } finally {
+      setIsLoading(false);
     }
   };
 
   useEffect(() => {
     const loadAuthors = async () => {
+      setIsLoading(true);
+
       try {
         const data = await getAuthors();
         setAuthors(data);
-      } catch (error) {
-        console.error(error);
+      } catch (error: any) {
+        const path = handleError(error);
+        router.push(path);
+      } finally {
+        setIsLoading(false);
       }
     };
     loadAuthors();
@@ -56,6 +81,7 @@ function NewBook() {
 
   return (
     <>
+      {isLoading ? <Loading /> : null}
       <Navbar />
       <main className="layout-container flex h-full grow flex-col py-8 px-4 md:px-10 lg:px-40">
         <div className="flex flex-1 justify-center">

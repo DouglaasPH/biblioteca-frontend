@@ -6,7 +6,13 @@ export async function getAuthors() {
     cache: "no-store",
   });
 
-  if (!res.ok) throw new Error("Erro ao buscar autores");
+  if (!res.ok) {
+    throw {
+      status: res.status,
+      message: "Erro ao buscar autores",
+    };
+  }
+
   return res.json();
 }
 
@@ -17,7 +23,10 @@ export async function getAuthorById(id: number | string) {
   });
 
   if (!res.ok) {
-    throw new Error("Erro ao buscar autor");
+    throw {
+      status: res.status,
+      message: "Erro ao buscar autor",
+    };
   }
 
   return res.json();
@@ -36,7 +45,10 @@ export async function createAuthor(data: {
   });
 
   if (!res.ok) {
-    throw new Error("Erro ao criar autor");
+    throw {
+      status: res.status,
+      message: "Erro ao criar autor",
+    };
   }
 
   return res.json();
@@ -58,7 +70,10 @@ export async function updateAuthor(
   });
 
   if (!res.ok) {
-    throw new Error("Erro ao atualizar autor");
+    throw {
+      status: res.status,
+      message: "Erro ao atualizar autor",
+    };
   }
 
   return res.json();
@@ -70,7 +85,10 @@ export async function deleteAuthor(id: number | string) {
   });
 
   if (!res.ok) {
-    throw new Error("Erro ao deletar autor");
+    throw {
+      status: res.status,
+      message: "Erro ao deletar autor",
+    };
   }
 
   return true;

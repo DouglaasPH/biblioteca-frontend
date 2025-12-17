@@ -13,6 +13,9 @@ import Navbar from "@/components/Navbar";
 // Request
 import { updateAuthor } from "@/lib/authors_api";
 
+// Error http
+import { handleError } from "@/utils/utils";
+
 function UpdateAuthor() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -24,11 +27,17 @@ function UpdateAuthor() {
   });
 
   const handleUpdateAuthor = async () => {
+    if (author.name.length == 0 && author.nationality.length == 0) {
+      alert("Favor, preencher todos os campos corretamente.");
+      return;
+    }
+
     try {
       await updateAuthor(Number(id), author);
       router.push("/authors");
-    } catch (error) {
-      console.error(error);
+    } catch (error: any) {
+      const path = handleError(error);
+      router.push(path);
     }
   };
 

@@ -6,7 +6,13 @@ export async function getBooks() {
     cache: "no-store",
   });
 
-  if (!res.ok) throw new Error("Erro ao buscar autores");
+  if (!res.ok) {
+    throw {
+      status: res.status,
+      message: "Erro ao buscar livros",
+    };
+  }
+
   return res.json();
 }
 
@@ -17,7 +23,10 @@ export async function getBookById(id: number | string) {
   });
 
   if (!res.ok) {
-    throw new Error("Erro ao buscar livro");
+    throw {
+      status: res.status,
+      message: "Erro ao buscar livro",
+    };
   }
 
   return res.json();
@@ -38,7 +47,10 @@ export async function createBook(data: {
   });
 
   if (!res.ok) {
-    throw new Error("Erro ao criar livro");
+    throw {
+      status: res.status,
+      message: "Erro ao criar livro",
+    };
   }
 
   return res.json();
@@ -62,7 +74,10 @@ export async function updateBook(
   });
 
   if (!res.ok) {
-    throw new Error("Erro ao atualizar livro");
+    throw {
+      status: res.status,
+      message: "Erro ao atualizar livro",
+    };
   }
 
   return res.json();
@@ -74,7 +89,10 @@ export async function deleteBook(id: number | string) {
   });
 
   if (!res.ok) {
-    throw new Error("Erro ao deletar livro");
+    throw {
+      status: res.status,
+      message: "Erro ao deletar livro",
+    };
   }
 
   return true;

@@ -9,9 +9,13 @@ import { useRouter } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import NoFound from "@/components/NoFound";
 import Book from "@/components/Book";
+import Loading from "@/components/Loading";
 
 // Requests
 import { deleteBook, getBooks } from "@/lib/books_api";
+
+// Error http
+import { handleError } from "@/utils/utils";
 
 interface Book {
   book_id: number;
@@ -28,24 +32,33 @@ function Authors() {
   const router = useRouter();
 
   const [books, setBooks] = useState<Book[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleDeleteBook = async (book_id: number) => {
+    setIsLoading(true);
     try {
       await deleteBook(book_id);
 
       setBooks((prev) => prev.filter((book) => book.book_id !== book_id));
-    } catch (error) {
-      console.error(error);
+    } catch (error: any) {
+      const path = handleError(error);
+      router.push(path);
+    } finally {
+      setIsLoading(false);
     }
   };
 
   useEffect(() => {
     const loadBooks = async () => {
+      setIsLoading(true);
       try {
         const data = await getBooks();
         setBooks(data);
-      } catch (error) {
-        console.error(error);
+      } catch (error: any) {
+        const path = handleError(error);
+        router.push(path);
+      } finally {
+        setIsLoading(false);
       }
     };
     loadBooks();
@@ -53,6 +66,7 @@ function Authors() {
 
   return (
     <>
+      {isLoading ? <Loading /> : null}
       <Navbar />
       <main className="layout-container flex h-full grow flex-col py-8 px-4 md:px-10 lg:px-40">
         <div className="flex flex-1 justify-center">

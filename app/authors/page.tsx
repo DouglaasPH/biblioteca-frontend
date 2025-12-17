@@ -11,6 +11,9 @@ import Author from "@/components/Author";
 import { deleteAuthor, getAuthors } from "@/lib/authors_api";
 import NoFound from "@/components/NoFound";
 
+// Error http
+import { handleError } from "@/utils/utils";
+
 interface Autor {
   id: number;
   name: string;
@@ -25,13 +28,13 @@ function Authors() {
   const [authors, setAuthors] = useState<Autor[]>([]);
 
   const handleDeleteAuthor = async (author_id: number) => {
-    console.log(author_id);
     try {
       await deleteAuthor(author_id);
 
       setAuthors((prev) => prev.filter((author) => author.id !== author_id));
-    } catch (error) {
-      console.error(error);
+    } catch (error: any) {
+      const path = handleError(error);
+      router.push(path);
     }
   };
 
@@ -40,8 +43,9 @@ function Authors() {
       try {
         const data = await getAuthors();
         setAuthors(data);
-      } catch (error) {
-        console.error(error);
+      } catch (error: any) {
+        const path = handleError(error);
+        router.push(path);
       }
     };
     loadAuthors();
